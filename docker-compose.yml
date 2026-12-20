@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: satelliteiq-postgres
+    environment:
+      POSTGRES_USER: satelliteiq
+      POSTGRES_PASSWORD: satelliteiq_dev_password
+      POSTGRES_DB: satelliteiq
+    ports:
+      - "16304:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U satelliteiq -d satelliteiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
