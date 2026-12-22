@@ -30,8 +30,14 @@ def generate_synthetic_tile(mode: str = "urban_growth") -> tuple[np.ndarray, np.
         red = np.full((32, 32), 0.08, dtype=np.float32)
         nir = np.full((32, 32), 0.62, dtype=np.float32)
         swir = np.full((32, 32), 0.14, dtype=np.float32)
-    else:
+    elif mode == "mixed":
+        red = np.full((32, 32), 0.16, dtype=np.float32)
+        nir = np.full((32, 32), 0.34, dtype=np.float32)
+        swir = np.full((32, 32), 0.32, dtype=np.float32)
+    elif mode == "urban_growth":
         red = np.full((32, 32), 0.24, dtype=np.float32)
         nir = np.full((32, 32), 0.28, dtype=np.float32)
         swir = np.full((32, 32), 0.48, dtype=np.float32)
+    else:
+        raise ValueError(f"Unsupported mode '{mode}'. Use 'urban_growth', 'forest', or 'mixed'.")
     return red, nir, swir
